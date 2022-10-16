@@ -29,4 +29,4 @@ This wiki aims to specify the service features, architecture, usage and developm
 
 <hr />
 
-<center><small>Invictus project by @beelzebruno (2022)</small></center>
+

@@ -8,7 +8,7 @@
 </td></tr></table>
 
 
-## Introduction
+## Summary
 
 This wiki aims to specify the service features, architecture, usage and development.
 

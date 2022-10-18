@@ -20,7 +20,7 @@ This wiki aims to specify the service features, architecture, usage and developm
     - [Authentication]() WIP
 + *Endpoints*:
     - /graphql/
-        + [GraphQL Objects]() WIP
+        + [GraphQL Objects](https://github.com/brunolcarli/Invictus/wiki/GraphQL-Objects) WIP
         + [Queries]() WIP
         + [Mutations]() WIP
 + *Development*:

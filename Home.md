@@ -19,8 +19,10 @@ This wiki aims to specify the service features, architecture, usage and developm
     - [Technology]() WIP
     - [Authentication]() WIP
 + *Endpoints*:
-    - [Queries]() WIP
-    - [Mutations]() WIP
+    - /graphql/
+        + [GraphQL Objects]() WIP
+        + [Queries]() WIP
+        + [Mutations]() WIP
 + *Development*:
     - [Installation and setup]() WIP
     - [Running on development]() WIP

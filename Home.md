@@ -18,7 +18,7 @@ This wiki aims to specify the service features, architecture, usage and developm
     - [GraphQL API]() WIP
     - [Technology]() WIP
     - [Authentication]() WIP
-    - [Machine Learning models]()
+    - [Machine Learning models]() WIP
 + *Endpoints*:
     - /graphql/
         + [GraphQL Objects](https://github.com/brunolcarli/Invictus/wiki/GraphQL-Objects)

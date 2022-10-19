@@ -884,7 +884,7 @@ A record of the last score prediction of a player. This is a nested attribute fi
 
 **Object description**:
 
-This is an `PlayerType` nested attribute field which estimates the player weekdays with more *ingame* activity based on previous score growth difference between each weekday. In other words, it shows each day of the weak percentage chance the player has to be online playing.
+This is an `PlayerType` nested attribute field which estimates the player weekdays with more *ingame* activity based on previous score growth difference between each weekday. In other words, it shows each day of the week percentage chance the player has to be online playing, considering the higher and lower standard deviations.
 
 <hr />
 
@@ -896,9 +896,64 @@ This is an `PlayerType` nested attribute field which estimates the player weekda
 
 **Fields**:
 
+`weekdays`: `List`: [String]
+
+`relativeFrequency`: `List`: [Float]
+
+`highStd`: `List`: [Float]
+
+`lowStd`: `List`: [Float]
+
 <hr />
 
 **JSON simple example**:
+
+```json
+{
+  "data": {
+    "player": {
+      "weekdayRelativeFrequency": {
+        "weekdays": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "relativeFrequency": [
+          14.64,
+          15.95,
+          14.85,
+          13.96,
+          16.64,
+          13.12,
+          10.83
+        ],
+        "highStd": [
+          26.07,
+          28.5,
+          26.46,
+          24.8,
+          29.8,
+          23.26,
+          19.07
+        ],
+        "lowStd": [
+          5.36,
+          5.94,
+          5.45,
+          5.06,
+          6.26,
+          4.7,
+          3.76
+        ]
+      }
+    }
+  }
+}
+```
 
 <br /><hr />
 
@@ -906,19 +961,145 @@ This is an `PlayerType` nested attribute field which estimates the player weekda
 
 **Object description**:
 
+This is an `PlayerType` nested attribute field which estimates the player hour of the day with more *ingame* activity based on previous score growth difference between each data point collected in a specific hour of the day. In other words, it shows each hour of a day percentage chance the player has to be online playing, considering the higher and lower standard deviations.
 
 <hr />
 
 **Type**:
 
+`HourRelativeFrequency`
 
 <br /><hr />
 
 **Fields**:
 
+`hours`: `List`: [String]
+
+`relativeFrequency`: `List`: [Float]
+
+`highStd`: `List`: [Float]
+
+`lowStd`: `List`: [Float]
+
 <hr />
 
 **JSON simple example**:
+
+
+```json
+{
+  "data": {
+    "player": {
+      "hourRelativeFrequency": {
+        "hours": [
+          "00:00",
+          "01:00",
+          "02:00",
+          "03:00",
+          "04:00",
+          "05:00",
+          "06:00",
+          "07:00",
+          "08:00",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00",
+          "19:00",
+          "20:00",
+          "21:00",
+          "22:00",
+          "23:00"
+        ],
+        "relativeFrequency": [
+          13.22,
+          3.72,
+          10.1,
+          0.95,
+          5.55,
+          0.47,
+          0.83,
+          3.82,
+          2.13,
+          1.27,
+          1.05,
+          1.2,
+          2.1,
+          0.36,
+          1.12,
+          1.03,
+          1.44,
+          3.03,
+          2.64,
+          3.86,
+          8.33,
+          11.81,
+          8.15,
+          11.82
+        ],
+        "highStd": [
+          23.45,
+          6.42,
+          17.75,
+          1.62,
+          9.64,
+          0.8,
+          1.42,
+          6.59,
+          3.67,
+          2.17,
+          1.79,
+          2.05,
+          3.6,
+          0.62,
+          1.91,
+          1.76,
+          2.47,
+          5.22,
+          4.54,
+          6.67,
+          14.57,
+          20.86,
+          14.25,
+          20.88
+        ],
+        "lowStd": [
+          4.75,
+          1.16,
+          3.47,
+          0.28,
+          1.78,
+          0.14,
+          0.25,
+          1.19,
+          0.65,
+          0.38,
+          0.31,
+          0.36,
+          0.64,
+          0.11,
+          0.33,
+          0.31,
+          0.43,
+          0.93,
+          0.81,
+          1.21,
+          2.79,
+          4.16,
+          2.72,
+          4.16
+        ]
+      }
+    }
+  }
+}
+```
 
 <br /><hr />
 
@@ -926,19 +1107,99 @@ This is an `PlayerType` nested attribute field which estimates the player weekda
 
 **Object description**:
 
+Not all players posts its combat reports on forum, so to colaborate with player (and universe) fleet frequency analysis is is able to manually register a player fleet in a specific moment and coordinate, this object defines the planet coords and the fleet listed. Since this is a manually recorded data (through API mutation) it brigs the `UserType` that recorded the data on the database (for auditorship purposes if needed). The `fleet` field is a `DynamicScalar` that brings the ship names as *key* to the number (count) of that specific ship on the record date and time.
 
 <hr />
 
 **Type**:
 
+`FleetRecordType`
 
 <br /><hr />
 
 **Fields**:
 
+`datetime`: DateTime
+
+`player`: PlayerType
+
+`recordedBy`: UserType
+
+`fleet`: DynamicScalar
+
+`coord`: String
+
 <hr />
 
 **JSON simple example**:
+
+```json
+{
+  "data": {
+    "fleetRecords": [
+      {
+        "datetime": "2022-10-15T02:08:01-03:00",
+        "fleet": {
+          "Heavy Fighter": 275
+        },
+        "coord": "3:390:10",
+        "recordedBy": {
+          "username": "beelzebruno"
+        },
+        "player": {
+          "name": "Commodore Pallas"
+        }
+      },
+      {
+        "datetime": "2022-10-15T02:09:10-03:00",
+        "fleet": {
+          "Light Fighter": 3805,
+          "Cruiser": 178,
+          "Battleship": 24,
+          "Battlecruiser": 4,
+          "Large Cargo": 1045,
+          "Colony Ship": 5,
+          "Espionage Probe": 17
+        },
+        "coord": "3:390:10",
+        "recordedBy": {
+          "username": "beelzebruno"
+        },
+        "player": {
+          "name": "Commodore Pallas"
+        }
+      },
+      ...
+      {
+        "datetime": "2022-10-16T01:20:41-03:00",
+        "fleet": {
+          "Light Fighter": 1000,
+          "Heavy Fighter": 650,
+          "Cruiser": 60,
+          "Battleship": 400,
+          "Battlecruiser": 300,
+          "Bomber": 300,
+          "Destroyer": 300,
+          "Reaper": 4,
+          "Pathfinder": 1,
+          "Small Cargo": 8746,
+          "Large Cargo": 52,
+          "Colony Ship": 2,
+          "Recycler": 281,
+          "Espionage Probe": 4058
+        },
+        "coord": "3:380:4",
+        "recordedBy": {
+          "username": "beelzebruno"
+        },
+        "player": {
+          "name": "Faake"
+        }
+      }
+    ]
+  }
+}
+```
 
 <br /><hr />
 
@@ -946,18 +1207,35 @@ This is an `PlayerType` nested attribute field which estimates the player weekda
 
 **Object description**:
 
+A custom user object that has credentials to use access required features on the service (such as record a player `FleetRecordType`.
 
 <hr />
 
 **Type**:
 
+`UserType`
 
 <br /><hr />
 
 **Fields**:
 
+`username`: String
+
 <hr />
 
 **JSON simple example**:
 
+> NOTE: The `recordedBy` field is the user `UserType` object:
+
+```json
+{
+    "datetime": "2022-10-15T02:08:01-03:00",
+    "recordedBy": {
+        "username": "beelzebruno"
+    }
+}
+```
+
 <br /><hr />
+
+

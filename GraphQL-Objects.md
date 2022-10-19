@@ -163,3 +163,202 @@ A simple example of a `PlayerType` Json response from the API
 
 <br /><hr />
 
+### Planet
+
+**Object description**:
+
+
+<hr />
+
+**Type**:
+
+
+<br /><hr />
+
+**Fields**:
+
+<hr />
+
+**JSON simple example**:
+
+<br /><hr />
+
+### Score
+
+**Object description**:
+
+
+<hr />
+
+**Type**:
+
+
+<br /><hr />
+
+**Fields**:
+
+<hr />
+
+**JSON simple example**:
+
+<br /><hr />
+
+### Alliance
+
+**Object description**:
+
+
+<hr />
+
+**Type**:
+
+
+<br /><hr />
+
+**Fields**:
+
+<hr />
+
+**JSON simple example**:
+
+<br /><hr />
+
+### Score Prediction
+
+**Object description**:
+
+
+<hr />
+
+**Type**:
+
+
+<br /><hr />
+
+**Fields**:
+
+<hr />
+
+**JSON simple example**:
+
+<br /><hr />
+
+### Combat Report
+
+**Object description**:
+
+
+<hr />
+
+**Type**:
+
+
+<br /><hr />
+
+**Fields**:
+
+<hr />
+
+**JSON simple example**:
+
+<br /><hr />
+
+### Last Score Prediction
+
+**Object description**:
+
+
+<hr />
+
+**Type**:
+
+
+<br /><hr />
+
+**Fields**:
+
+<hr />
+
+**JSON simple example**:
+
+<br /><hr />
+
+### Weekday Relative Frequency
+
+**Object description**:
+
+
+<hr />
+
+**Type**:
+
+
+<br /><hr />
+
+**Fields**:
+
+<hr />
+
+**JSON simple example**:
+
+<br /><hr />
+
+### Hour Relative Frequency
+
+**Object description**:
+
+
+<hr />
+
+**Type**:
+
+
+<br /><hr />
+
+**Fields**:
+
+<hr />
+
+**JSON simple example**:
+
+<br /><hr />
+
+### Fleet Record
+
+**Object description**:
+
+
+<hr />
+
+**Type**:
+
+
+<br /><hr />
+
+**Fields**:
+
+<hr />
+
+**JSON simple example**:
+
+<br /><hr />
+
+### User
+
+**Object description**:
+
+
+<hr />
+
+**Type**:
+
+
+<br /><hr />
+
+**Fields**:
+
+<hr />
+
+**JSON simple example**:
+
+<br /><hr />

@@ -399,19 +399,138 @@ Except by the `military` type which brings along the total fleet count:
 
 **Object description**:
 
+An alliance (often called *ally*) is a group that players can share to play united, most like a *guild* or *team*.
 
 <hr />
 
 **Type**:
 
+`AllianceType`
 
 <br /><hr />
 
 **Fields**:
 
+`allyId`: Int
+
+`name`: String
+
+`tag`: String
+
+`founder`: PlayerType
+
+`foundDate`: DateTime
+
+`logo`: String
+
+`homepage`: String
+
+`applicationOpen`: Boolean
+
+`members`: `List`: [PlayerType]
+
+`planetsDistributionCoords`: `List`: [PlanetType]
+
+`planetsDistributionByGalaxy`: DynamicScalar
+
+`playersCount`: Int
+
+`planetsCount`: Int
+
+`shipsCount`: Int
+
+`fleetRelativeFrequency`: DynamicScalar
+
 <hr />
 
 **JSON simple example**:
+
+```json
+{
+  "data": {
+    "alliance": {
+      "allyId": 500286,
+      "name": "Terror Alliance",
+      "tag": "TERROR",
+      "logo": "https://s7.gifyu.com/images/35873f7a80e3926afcb678cc8d6ffdff.jpg",
+      "homepage": "nan",
+      "applicationOpen": null,
+      "foundDate": "2022-03-21T14:51:50-03:00",
+      "founder": {
+        "name": "sotam"
+      },
+      "planetsDistributionByGalaxy": {
+        "1": 15,
+        "2": 16,
+        "3": 28,
+        "4": 7,
+        "5": 9,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0
+      },
+      "playersCount": 10,
+      "planetsCount": 75,
+      "shipsCount": 4242043,
+      "fleetRelativeFrequency": {
+        "Bombardeiro": 8.33,
+        "Cargueiro Grande": 8.33,
+        "Cargueiro Pequeno": 8.33,
+        "Caça Ligeiro": 8.33,
+        "Caça Pesado": 8.33,
+        "Cruzador": 8.33,
+        "Destruidor": 8.33,
+        "Estrela da Morte": 8.33,
+        "Interceptador": 0,
+        "Nave Colonizadora": 8.33,
+        "Nave de Batalha": 0,
+        "Pathfinder": 0,
+        "Reaper": 8.33,
+        "Reciclador": 8.33,
+        "Sonda de Espionagem": 8.33
+      },
+      "members": [
+        {
+          "name": "sr spock"
+        },
+        {
+          "name": "sotam"
+        },
+        {
+          "name": "ZZ TOP"
+        },
+        ...
+        {
+          "name": "RED"
+        }
+      ],
+      "planetsDistributionCoords": [
+        {
+          "rawCoord": "1:170:14"
+        },
+        {
+          "rawCoord": "1:194:4"
+        },
+        {
+          "rawCoord": "1:216:7"
+        },
+        {
+          "rawCoord": "1:218:8"
+        },
+        ...
+        },
+        {
+          "rawCoord": "2:290:14"
+        },
+        {
+          "rawCoord": "2:314:8"
+        }
+      ]
+    }
+  }
+}
+```
 
 <br /><hr />
 
@@ -419,19 +538,176 @@ Except by the `military` type which brings along the total fleet count:
 
 **Object description**:
 
+The score prediction is a player inner attribute field which ~tries to~ forecast the player mean score (the total type) for the next 14 days ahead based on the past scores (the total type) collected. This object also brings the past prediction for future comparisons and the samples used to train the machine learning regression model.
 
 <hr />
 
 **Type**:
 
+`ScorePrediction`
 
 <br /><hr />
 
 **Fields**:
 
+`sampleScores`: `List`: [Float]
+
+`sampleDates`: `List`: [String]
+
+`futureDates`: `List`: [String]
+
+`scorePredictions`: `List`: [Float]
+
+`lastPredictions`: LastScorePredictionType
+
 <hr />
 
 **JSON simple example**:
+
+```json
+{
+  "data": {
+    "player": {
+      "scorePrediction": {
+        "sampleScores": [
+          438477,
+          449829.07692307694,
+          467364.5,
+          548972,
+          579529.6,
+          610614.3,
+          634221.3076923077,
+          678788.8181818182,
+          719981.1666666666,
+          745256.5384615385,
+          800654.5714285715,
+          806511.0909090909,
+          855780.2307692308,
+          871831.9,
+          907595.5384615385,
+          913670.5,
+          992548.6923076923,
+          1008330.8181818182,
+          1039933.0769230769,
+          1066870.6,
+          1116450.2727272727,
+          1209909.3636363635,
+          1220428.6666666667,
+          1278578.9,
+          1293879.4,
+          1330734.7,
+          1348249.3636363635,
+          1365712.5555555555,
+          1374335.4,
+          1418661.9090909092,
+          1448435,
+          1462318.2
+        ],
+        "sampleDates": [
+          "2022-10-04",
+          "2022-10-05",
+          "2022-10-05",
+          "2022-10-06",
+          "2022-10-06",
+          "2022-10-07",
+          "2022-10-07",
+          "2022-10-07",
+          "2022-10-08",
+          "2022-10-08",
+          "2022-10-09",
+          "2022-10-09",
+          "2022-10-10",
+          "2022-10-10",
+          "2022-10-11",
+          "2022-10-11",
+          "2022-10-12",
+          "2022-10-12",
+          "2022-10-12",
+          "2022-10-13",
+          "2022-10-13",
+          "2022-10-14",
+          "2022-10-14",
+          "2022-10-15",
+          "2022-10-15",
+          "2022-10-16",
+          "2022-10-16",
+          "2022-10-17",
+          "2022-10-17",
+          "2022-10-18",
+          "2022-10-18",
+          "2022-10-18"
+        ],
+        "futureDates": [
+          "2022-10-18",
+          "2022-10-19",
+          "2022-10-19",
+          "2022-10-20",
+          "2022-10-20",
+          "2022-10-21",
+          "2022-10-21",
+          "2022-10-22",
+          "2022-10-22",
+          "2022-10-23",
+          "2022-10-23",
+          "2022-10-23",
+          "2022-10-24",
+          "2022-10-24"
+        ],
+        "scorePredictions": [
+          1462318.2,
+          1681556.809619195,
+          1692908.886542272,
+          1710444.309619195,
+          1792051.809619195,
+          1822609.4096191952,
+          1853694.109619195,
+          1877301.1173115028,
+          1921868.6278010132,
+          1963060.9762858616,
+          1988336.3480807336,
+          2043734.3810477667,
+          2049590.9005282861,
+          2098860.040388426
+        ],
+        "lastPredictions": {
+          "dates": [
+            "2022-10-18",
+            "2022-10-19",
+            "2022-10-19",
+            "2022-10-20",
+            "2022-10-20",
+            "2022-10-21",
+            "2022-10-21",
+            "2022-10-22",
+            "2022-10-22",
+            "2022-10-23",
+            "2022-10-23",
+            "2022-10-23",
+            "2022-10-24",
+            "2022-10-24"
+          ],
+          "predictions": [
+            1462318.2,
+            1681556.809619195,
+            1692908.886542272,
+            1710444.309619195,
+            1792051.809619195,
+            1822609.4096191952,
+            1853694.109619195,
+            1877301.1173115028,
+            1921868.6278010132,
+            1963060.9762858616,
+            1988336.3480807336,
+            2043734.3810477667,
+            2049590.9005282861,
+            2098860.040388426
+          ]
+        }
+      }
+    }
+  }
+}
+```
 
 <br /><hr />
 
@@ -439,19 +715,96 @@ Except by the `military` type which brings along the total fleet count:
 
 **Object description**:
 
+Describes a combat report posted on game forum (for the specific universe) to group combat ships used by each player. The fleet used on combat is presented as `DynamicScalar` and will bring the involved player nicknames as *key* to the used ships.
 
 <hr />
 
 **Type**:
 
+`CombatReportType`
 
 <br /><hr />
 
 **Fields**:
 
+`title`: String
+
+`url`: String
+
+`winner`: String
+
+`date`: Date
+
+`attackersFleet`: DynamicScalar
+
+`defendersFleet`: DynamicScalar
+
+`attackerPlayers`: `List`: [PlayerType]
+
+`defenderPlayers`: `List`: [PlayerType]
+
 <hr />
 
 **JSON simple example**:
+
+```json
+{
+  "data": {
+    "combatReport": {
+      "title": "[PT: 138.235.000] Adonay [13Tribos] & beelzebruno [13Tribos] vs. Marshal Vostok [LEDU] (A: 29.690.000, D: 108.545.000)",
+      "url": "https://forum.pt.ogame.gameforge.com/forum/thread/14763-pt-138-235-000-adonay-13tribos-beelzebruno-13tribos-vs-marshal-vostok-ledu-a-29/",
+      "winner": "attackers",
+      "date": "2022-08-10",
+      "attackersFleet": {
+        "Adonay [13Tribos]": {
+          "ships": {
+            "Caça Ligeiro": 1628,
+            "Caça Pesado": 2,
+            "Cruzador": 81,
+            "Interceptador": 11,
+            "Pathfinder": 69,
+            "Cargueiro Pequeno": 7,
+            "Cargueiro Grande": 680
+          }
+        },
+        "beelzebruno [13Tribos]": {
+          "ships": {
+            "Caça Ligeiro": 1500,
+            "Cruzador": 800,
+            "Nave de Batalha": 485,
+            "Interceptador": 900,
+            "Pathfinder": 1000
+          }
+        }
+      },
+      "defendersFleet": {
+        "Marshal Vostok [LEDU]": {
+          "ships": {
+            "Cargueiro Pequeno": 747,
+            "Cargueiro Grande": 225,
+            "Caça Ligeiro": 196,
+            "Caça Pesado": 1802,
+            "Cruzador": 1132,
+            "Nave de Batalha": 164,
+            "Reciclador": 40,
+            "Sonda de Espionagem": 15227,
+            "Bombardeiro": 93,
+            "Destruidor": 45,
+            "Interceptador": 67,
+            "Pathfinder": 44
+          },
+          "defenses": {
+            "Lançador de Mísseis": 632,
+            "Laser Ligeiro": 1500,
+            "Pequeno Escudo Planetário": 1,
+            "Grande Escudo Planetário": 1
+          }
+        }
+      }
+    }
+  }
+}
+```
 
 <br /><hr />
 
@@ -459,19 +812,71 @@ Except by the `military` type which brings along the total fleet count:
 
 **Object description**:
 
+A record of the last score prediction of a player. This is a nested attribute field of `ScorePrediction` of a `PlayerType`.
+
 
 <hr />
 
 **Type**:
 
+`LastScorePredictionType`
 
 <br /><hr />
 
 **Fields**:
 
+`dates`: `List`: [String]
+
+`predictions`: `List`: [Float]
+
 <hr />
 
 **JSON simple example**:
+
+```json
+{
+  "data": {
+    "player": {
+      "scorePrediction": {
+        "lastPredictions": {
+          "dates": [
+            "2022-10-18",
+            "2022-10-19",
+            "2022-10-19",
+            "2022-10-20",
+            "2022-10-20",
+            "2022-10-21",
+            "2022-10-21",
+            "2022-10-22",
+            "2022-10-22",
+            "2022-10-23",
+            "2022-10-23",
+            "2022-10-23",
+            "2022-10-24",
+            "2022-10-24"
+          ],
+          "predictions": [
+            1462318.2,
+            1681556.809619195,
+            1692908.886542272,
+            1710444.309619195,
+            1792051.809619195,
+            1822609.4096191952,
+            1853694.109619195,
+            1877301.1173115028,
+            1921868.6278010132,
+            1963060.9762858616,
+            1988336.3480807336,
+            2043734.3810477667,
+            2049590.9005282861,
+            2098860.040388426
+          ]
+        }
+      }
+    }
+  }
+}
+```
 
 <br /><hr />
 
@@ -479,11 +884,13 @@ Except by the `military` type which brings along the total fleet count:
 
 **Object description**:
 
+This is an `PlayerType` nested attribute field which estimates the player weekdays with more *ingame* activity based on previous score growth difference between each weekday. In other words, it shows each day of the weak percentage chance the player has to be online playing.
 
 <hr />
 
 **Type**:
 
+`WeekdayRelativeFrequency`
 
 <br /><hr />
 

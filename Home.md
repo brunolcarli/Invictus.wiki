@@ -23,7 +23,7 @@ This wiki aims to specify the service features, architecture, usage and developm
     - /graphql/
         + [GraphQL Objects](https://github.com/brunolcarli/Invictus/wiki/GraphQL-Objects)
         + [Queries](https://github.com/brunolcarli/Invictus/wiki/Queries)
-        + [Mutations]() WIP
+        + [Mutations](https://github.com/brunolcarli/Invictus/wiki/Mutations)
 + *Development*:
     - [Installation and setup]() WIP
     - [Running on development]() WIP

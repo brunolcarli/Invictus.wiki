@@ -167,19 +167,92 @@ A simple example of a `PlayerType` Json response from the API
 
 **Object description**:
 
+A planet is a location point in the universe, it belongs to a player and has unique coordinates X:Y:Z (Galaxy, Solar System, Planet position).
 
 <hr />
 
 **Type**:
 
+`PlanetType`
 
 <br /><hr />
 
 **Fields**:
 
+`galaxy`: Int
+
+`solarSystem`: Int
+
+`position`: Int
+
+`name`: String
+
+`rawCoord`: String
+
+
 <hr />
 
 **JSON simple example**:
+
+```json
+{
+  "data": {
+    "player": {
+      "planets": [
+        {
+          "galaxy": 3,
+          "solarSystem": 382,
+          "position": 10,
+          "name": "Synnax",
+          "rawCoord": "3:382:10"
+        },
+        {
+          "galaxy": 3,
+          "solarSystem": 340,
+          "position": 8,
+          "name": "Terminus",
+          "rawCoord": "3:340:8"
+        },
+        {
+          "galaxy": 1,
+          "solarSystem": 407,
+          "position": 8,
+          "name": "Trantor",
+          "rawCoord": "1:407:8"
+        },
+        {
+          "galaxy": 2,
+          "solarSystem": 310,
+          "position": 8,
+          "name": "Anacreon",
+          "rawCoord": "2:310:8"
+        },
+        {
+          "galaxy": 2,
+          "solarSystem": 140,
+          "position": 7,
+          "name": "Helicon",
+          "rawCoord": "2:140:7"
+        },
+        {
+          "galaxy": 4,
+          "solarSystem": 230,
+          "position": 8,
+          "name": "Korell",
+          "rawCoord": "4:230:8"
+        },
+        {
+          "galaxy": 1,
+          "solarSystem": 152,
+          "position": 8,
+          "name": "The Vault",
+          "rawCoord": "1:152:8"
+        }
+      ]
+    }
+  }
+}
+```
 
 <br /><hr />
 
@@ -187,19 +260,138 @@ A simple example of a `PlayerType` Json response from the API
 
 **Object description**:
 
+Score is a set of scores a player has ingame. A score in the scope of this service has a `datetime` field meaning the moment the score data was collected, a set of scores in a datetime range can be used as time series to evaluate a player growth. A `ScoreType` object contain in its body all possible score types a player have *ingame*, the API object internally serializes each score (grouped by its gathering datetime) as a binary object, so the field type representation on the API object is a `DynamicScalar` which has nested dynamic fields that we cannot choose on the request payload, but if exists to a player it always will contain the same structure:
+
+```json
+"<SCORE_TYPE>": {
+    "score": INT,
+    "rank": INT
+}
+```
+
+Except by the `military` type which brings along the total fleet count:
+
+```json
+"military": {
+    "score": INT,
+    "rank": INT
+    "ships": INT
+}
+```
 
 <hr />
 
 **Type**:
 
+`ScoreType`
 
 <br /><hr />
 
 **Fields**:
 
+`timestamp`: Int
+
+`datetime`: DateTime
+
+`total`: DynamicScalar
+
+`economy`: DynamicScalar
+
+`research`: DynamicScalar
+
+`military`: DynamicScalar
+
+`militaryBuilt`: DynamicScalar
+
+`militaryDestroyed`: DynamicScalar
+
+`militaryLost`: DynamicScalar
+
+`honor`: DynamicScalar
+
+
 <hr />
 
 **JSON simple example**:
+
+```json
+"scores": [
+        {
+          "timestamp": 1666128578,
+          "datetime": "2022-10-18T18:29:38-03:00",
+          "total": {
+            "score": 1451830,
+            "rank": 233
+          },
+          "economy": {
+            "score": 513972,
+            "rank": 251
+          },
+          "research": {
+            "score": 381862,
+            "rank": 218
+          },
+          "military": {
+            "score": 635041,
+            "rank": 213,
+            "ships": 27370
+          },
+          "militaryBuilt": {
+            "score": 66110,
+            "rank": 287
+          },
+          "militaryDestroyed": {
+            "score": 667659,
+            "rank": 256
+          },
+          "militaryLost": {
+            "score": 403431,
+            "rank": 207
+          },
+          "honor": {
+            "score": 2515,
+            "rank": 231
+          }
+        },
+        {
+          "timestamp": 1666132344,
+          "datetime": "2022-10-18T19:32:24-03:00",
+          "total": {
+            "score": 1455928,
+            "rank": 233
+          },
+          "economy": {
+            "score": 514415,
+            "rank": 251
+          },
+          "research": {
+            "score": 381862,
+            "rank": 218
+          },
+          "military": {
+            "score": 638696,
+            "rank": 213,
+            "ships": 27413
+          },
+          "militaryBuilt": {
+            "score": 66110,
+            "rank": 287
+          },
+          "militaryDestroyed": {
+            "score": 671314,
+            "rank": 256
+          },
+          "militaryLost": {
+            "score": 403431,
+            "rank": 207
+          },
+          "honor": {
+            "score": 2515,
+            "rank": 231
+          }
+        }
+      ]
+```
 
 <br /><hr />
 

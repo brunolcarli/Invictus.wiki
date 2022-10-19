@@ -17,12 +17,12 @@ This wiki aims to specify the service features, architecture, usage and developm
     - [Web Crawlers]() WIP
     - [GraphQL API]() WIP
     - [Technology]() WIP
-    - [Authentication](https://github.com/brunolcarli/Invictus/wiki/Authentication)
     - [Machine Learning models]() WIP
 + *Endpoints*:
     - /graphql/
         + [GraphQL Objects](https://github.com/brunolcarli/Invictus/wiki/GraphQL-Objects)
         + [Queries](https://github.com/brunolcarli/Invictus/wiki/Queries)
+        + [Authentication](https://github.com/brunolcarli/Invictus/wiki/Authentication)
         + [Mutations](https://github.com/brunolcarli/Invictus/wiki/Mutations)
 + *Development*:
     - [Installation and setup]() WIP

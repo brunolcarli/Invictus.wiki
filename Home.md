@@ -25,7 +25,7 @@ This wiki aims to specify the service features, architecture, usage and developm
         + [Authentication](https://github.com/brunolcarli/Invictus/wiki/Authentication)
         + [Mutations](https://github.com/brunolcarli/Invictus/wiki/Mutations)
 + *Development*:
-    - [Installation and setup]() WIP
+    - [Installation and setup](https://github.com/brunolcarli/Invictus/wiki/Installation-and-Setup)
     - [Running on development]() WIP
     - [Running on production]() WIP
 

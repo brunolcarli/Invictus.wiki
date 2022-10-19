@@ -29,7 +29,7 @@ Filter player score collected on greater or equal inputed datetime.
 
 **Request example**:
 
-```json
+```js
 query {
   player(name_Icontains: "beelzebruno"){
     name
@@ -91,7 +91,7 @@ Filter player score collected on greater or equal inputed datetime.
 
 **Request example**:
 
-```json
+```js
 query {
   players(rank_Gte: 10 rank_Lte: 15){
     name
@@ -173,7 +173,7 @@ query {
 
 **Request example**:
 
-```json
+```js
 query {
   alliances(name_Icontains: "ali"){
     name
@@ -232,7 +232,7 @@ query {
 
 **Request example**:
 
-```json
+```js
 query {
   alliance(name_Icontains: "13_Tr"){
     name
@@ -275,7 +275,7 @@ query {
 
 **Request example**:
 
-```json
+```js
 query {
   scores{
     datetime
@@ -321,7 +321,7 @@ Filter reports by win result: [attackers, defenders, draw]
 
 **Request example**:
 
-```json
+```js
 query {
   combatReports(title_Icontains: "vader") {
     title
@@ -605,7 +605,7 @@ Filter reports by win result: [attackers, defenders, draw]
 
 **Request example**:
 
-```json
+```js
 query {
   combatReport(title_Icontains: "Adonay [13Tribos] & beelzebruno") {
     title
@@ -698,7 +698,7 @@ query {
 
 **Request example**:
 
-```json
+```js
 query {
   universeFleetRelativeFrequency
 }
@@ -748,7 +748,7 @@ query {
 
 **Request example**:
 
-```json
+```js
 query {
   fleetRecords {
     datetime

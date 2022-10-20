@@ -43,12 +43,37 @@ Execute the database migrations to initialise database tables:
 $ (invictus) make migrate
 ```
 
+## Running the webserver
+
 To execute the service webserver run the following Makefile shortcut command:
 
 ```bash
 $ (invictus) make run
 ```
 
-The service should b available at `localhost:9898`, you may check the API queries on the playground over `localhost:9898/graphql/`.
+The service should be available at `localhost:9898`, you may check the API queries on the playground over `localhost:9898/graphql/`.
 
-The
+## Running the crawlers
+
+The crawlers are daemon processes that run on a background loop. They request data from Ogame API and Ogame Forum from time to time, process the data and store it on the database. The daemons can be initialised by a django management command (there is a shortcut on Makefile).
+
+To start the API crawler:
+
+```bash
+$ (invictus) make crawl_ogame
+```
+
+To start the forum crawler:
+
+```bash
+$ (invictus) make crawl_combat_reports
+```
+
+
+## Running all together
+
+The following command will run the requirements installation, the database migrations and all three components (webserver and both crawlers) at once in separated threads:
+
+```bash
+$ (invictus) make pipe
+```
